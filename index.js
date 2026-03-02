@@ -4,7 +4,7 @@ const app = express();
 app.use(express.json());
 
 app.get('/search', (req, res) => {
-    res.send("INSIDE SEARCH API");
+    res.send("INSIDE SEARCH API!");
 });
 
 app.get('/view', (req, res) => {
