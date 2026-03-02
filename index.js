@@ -1,17 +1,18 @@
-// IMPORT Express Server
-const e1 = require('express');
-const app = e1();
+const express = require('express');
+const app = express();
 
-//SEARCH API
+app.use(express.json());
+
 app.get('/search', (req, res) => {
-    res.send('<html><body>INSIDE SEARCH API..</body></html>');
+    res.send("INSIDE SEARCH API");
 });
 
-//VIEW API
 app.get('/view', (req, res) => {
-    res.send('<html><body>INSIDE VIEW API..</body></html>');
+    res.send("INSIDE VIEW API");
 });
 
-// START THE EXPRESS SERVER. 5000 is the PORT NUMBER
-app.listen(5000, () =>
-    console.log('EXPRESS Server Started at Port No: 5000'));
+const PORT = process.env.PORT || 5000;
+
+app.listen(PORT, () => {
+    console.log(`Server running on port ${PORT}`);
+});
